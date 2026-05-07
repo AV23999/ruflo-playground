@@ -16,14 +16,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install claude-flow
-        run: npm install -g claude-flow
+      - name: Install Claude Flow
+        run: npm install -g claude-flow@alpha
 
-      - name: Run Ruflo AI review
+      - name: Run Claude Flow swarm analysis
         env:
-          GITHUB_TOKEN: ${{ secrets.RUFLO_GH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          claude-flow github review \
-            --repo ${{ github.repository }} \
-            --pr ${{ github.event.pull_request.number }} \
-            --style comprehensive
+          npx claude-flow@alpha swarm "analyze code quality for pull request #${{ github.event.pull_request.number }}" \
+            --output-format markdown \
+            --output-file ruflo-analysis.md
+
+      - name: Upload analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruflo-analysis
+          path: ruflo-analysis.md
