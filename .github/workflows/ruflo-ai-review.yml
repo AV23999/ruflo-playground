@@ -1,0 +1,29 @@
+name: Ruflo AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install claude-flow
+        run: npm install -g claude-flow
+
+      - name: Run Ruflo AI review
+        env:
+          GITHUB_TOKEN: ${{ secrets.RUFLO_GH_TOKEN }}
+        run: |
+          claude-flow github review \
+            --repo ${{ github.repository }} \
+            --pr ${{ github.event.pull_request.number }} \
+            --style comprehensive
