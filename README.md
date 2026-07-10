@@ -27,3 +27,4 @@ To enable the workflow fully:
 3. Open or create a pull request; the `Ruflo AI Code Review` workflow will run and post results when it can connect to Ruflo/claude-flow.
 
 You can safely delete or modify any files in this repo as you experiment.
+WOLF is Here
